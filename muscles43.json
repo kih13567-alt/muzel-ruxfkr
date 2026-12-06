@@ -1,0 +1,1257 @@
+{
+  "title": "Touch for Health 근육 43개 — 경락 순서",
+  "source": "TOUCH FOR HEALTH 344–345쪽 표 (3번 표의 오타 3곳 수정 반영)",
+  "note_svg": "svg.path는 프로그램 UI용 간략 위치 도식이며 의료용 해부도가 아닙니다. 좌표계 320×680, 중심선 x=160, bilateral=true이면 좌우 대칭 복제.",
+  "muscles": [
+    {
+      "no": 1,
+      "id": "supraspinatus",
+      "muscle": "가시위근",
+      "muscle_en": "Supraspinatus",
+      "meridian": "임맥",
+      "meridian_short": "임맥",
+      "meridian_code": "CV",
+      "page": 98,
+      "spinal_reflex": [
+        "C1",
+        "C2"
+      ],
+      "tapping_point": null,
+      "organ": "뇌",
+      "yin_yang": "음",
+      "element": "포괄적",
+      "element_hanja": "",
+      "peak_time": "20:00",
+      "peak_time_label": "오후 8시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M112 151 L139 157 L128 168 L101 163 Z"
+      }
+    },
+    {
+      "no": 2,
+      "id": "teres_major",
+      "muscle": "큰원근",
+      "muscle_en": "Teres Major",
+      "meridian": "독맥",
+      "meridian_short": "독맥",
+      "meridian_code": "GV",
+      "page": 104,
+      "spinal_reflex": [
+        "T2"
+      ],
+      "tapping_point": null,
+      "organ": "척추",
+      "yin_yang": "양",
+      "element": "포괄적",
+      "element_hanja": "",
+      "peak_time": "12:00",
+      "peak_time_label": "낮 12시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M110 190 L132 204 L111 215 L94 204 Z"
+      }
+    },
+    {
+      "no": 3,
+      "id": "pectoralis_major_clavicular",
+      "muscle": "큰가슴근 빗장부분",
+      "muscle_en": "Pectoralis Major Clavicular",
+      "meridian": "족양명위경",
+      "meridian_short": "위경",
+      "meridian_code": "ST",
+      "page": 110,
+      "spinal_reflex": [
+        "T5"
+      ],
+      "tapping_point": {
+        "name": "해계",
+        "code": "ST41"
+      },
+      "organ": "위",
+      "yin_yang": "양",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "08:00",
+      "peak_time_label": "오전 8시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M156 148 L119 143 Q101 146 91 160 L111 175 L156 164 Z"
+      }
+    },
+    {
+      "no": 4,
+      "id": "levator_scapulae",
+      "muscle": "어깨올림근",
+      "muscle_en": "Levator Scapulae",
+      "meridian": "족양명위경",
+      "meridian_short": "위경",
+      "meridian_code": "ST",
+      "page": 112,
+      "spinal_reflex": [
+        "C5",
+        "T8"
+      ],
+      "tapping_point": {
+        "name": "해계",
+        "code": "ST41"
+      },
+      "organ": "위",
+      "yin_yang": "양",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "08:00",
+      "peak_time_label": "오전 8시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M142 112 L149 118 L127 173 L118 168 Z"
+      }
+    },
+    {
+      "no": 5,
+      "id": "anterior_neck_flexors",
+      "muscle": "목굽힘근육",
+      "muscle_en": "Anterior Neck Flexors",
+      "meridian": "족양명위경",
+      "meridian_short": "위경",
+      "meridian_code": "ST",
+      "page": 114,
+      "spinal_reflex": [
+        "C2"
+      ],
+      "tapping_point": {
+        "name": "해계",
+        "code": "ST41"
+      },
+      "organ": "부비동",
+      "yin_yang": "양",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "08:00",
+      "peak_time_label": "오전 8시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M148 99 Q134 108 127 136 L145 147 L156 119 Z"
+      }
+    },
+    {
+      "no": 6,
+      "id": "posterior_neck_extensors",
+      "muscle": "목폄근육",
+      "muscle_en": "Posterior Neck Extensors",
+      "meridian": "족양명위경",
+      "meridian_short": "위경",
+      "meridian_code": "ST",
+      "page": 114,
+      "spinal_reflex": [
+        "C2"
+      ],
+      "tapping_point": {
+        "name": "해계",
+        "code": "ST41"
+      },
+      "organ": "부비동",
+      "yin_yang": "양",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "08:00",
+      "peak_time_label": "오전 8시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M148 98 L157 103 L157 142 L138 145 L130 133 Z"
+      }
+    },
+    {
+      "no": 7,
+      "id": "brachioradialis",
+      "muscle": "위팔노근",
+      "muscle_en": "Brachioradialis",
+      "meridian": "족양명위경",
+      "meridian_short": "위경",
+      "meridian_code": "ST",
+      "page": 116,
+      "spinal_reflex": [
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "해계",
+        "code": "ST41"
+      },
+      "organ": "위",
+      "yin_yang": "양",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "08:00",
+      "peak_time_label": "오전 8시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M71 257 L61 277 L48 345 L57 351 L75 292 Z"
+      }
+    },
+    {
+      "no": 8,
+      "id": "latissimus_dorsi",
+      "muscle": "넓은등근",
+      "muscle_en": "Latissimus Dorsi",
+      "meridian": "족태음비경",
+      "meridian_short": "비경",
+      "meridian_code": "SP",
+      "page": 122,
+      "spinal_reflex": [
+        "T7"
+      ],
+      "tapping_point": {
+        "name": "대도",
+        "code": "SP2"
+      },
+      "organ": "이자",
+      "yin_yang": "음",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "10:00",
+      "peak_time_label": "오전 10시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M104 211 L130 220 L156 251 L155 314 L120 300 L107 264 Z"
+      }
+    },
+    {
+      "no": 9,
+      "id": "lower_trapezius",
+      "muscle": "등세모근 아래부분",
+      "muscle_en": "Lower Trapezius",
+      "meridian": "족태음비경",
+      "meridian_short": "비경",
+      "meridian_code": "SP",
+      "page": 124,
+      "spinal_reflex": [
+        "T6"
+      ],
+      "tapping_point": {
+        "name": "대도",
+        "code": "SP2"
+      },
+      "organ": "지라",
+      "yin_yang": "음",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "10:00",
+      "peak_time_label": "오전 10시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M158 201 L113 176 L130 214 L158 247 Z"
+      }
+    },
+    {
+      "no": 10,
+      "id": "middle_trapezius",
+      "muscle": "등세모근 중간부분",
+      "muscle_en": "Middle Trapezius",
+      "meridian": "족태음비경",
+      "meridian_short": "비경",
+      "meridian_code": "SP",
+      "page": 124,
+      "spinal_reflex": [
+        "T5",
+        "T6"
+      ],
+      "tapping_point": {
+        "name": "대도",
+        "code": "SP2"
+      },
+      "organ": "지라",
+      "yin_yang": "음",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "10:00",
+      "peak_time_label": "오전 10시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M158 167 L112 153 L102 170 L158 197 Z"
+      }
+    },
+    {
+      "no": 11,
+      "id": "opponens_pollicis",
+      "muscle": "엄지맞섬근",
+      "muscle_en": "Opponens Pollicis",
+      "meridian": "족태음비경",
+      "meridian_short": "비경",
+      "meridian_code": "SP",
+      "page": 126,
+      "spinal_reflex": [
+        "C4"
+      ],
+      "tapping_point": {
+        "name": "대도",
+        "code": "SP2"
+      },
+      "organ": "지라",
+      "yin_yang": "음",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "10:00",
+      "peak_time_label": "오전 10시",
+      "svg": {
+        "view": "front",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M48 365 L38 379 L43 391 L54 379 Z"
+      }
+    },
+    {
+      "no": 12,
+      "id": "triceps_brachii",
+      "muscle": "위팔세갈래근",
+      "muscle_en": "Triceps Brachii",
+      "meridian": "족태음비경",
+      "meridian_short": "비경",
+      "meridian_code": "SP",
+      "page": 128,
+      "spinal_reflex": [
+        "T1"
+      ],
+      "tapping_point": {
+        "name": "대도",
+        "code": "SP2"
+      },
+      "organ": "이자",
+      "yin_yang": "음",
+      "element": "토",
+      "element_hanja": "土",
+      "peak_time": "10:00",
+      "peak_time_label": "오전 10시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M83 193 L97 201 L93 232 L79 258 L68 251 L70 220 Z"
+      }
+    },
+    {
+      "no": 13,
+      "id": "subscapularis",
+      "muscle": "어깨밑근",
+      "muscle_en": "Subscapularis",
+      "meridian": "수소음심경",
+      "meridian_short": "심경",
+      "meridian_code": "HT",
+      "page": 134,
+      "spinal_reflex": [
+        "T2"
+      ],
+      "tapping_point": {
+        "name": "소충",
+        "code": "HT9"
+      },
+      "organ": "심장",
+      "yin_yang": "음",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "12:00",
+      "peak_time_label": "낮 12시",
+      "svg": {
+        "view": "front",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M111 151 L137 164 L129 198 L105 182 Z"
+      }
+    },
+    {
+      "no": 14,
+      "id": "quadriceps_femoris",
+      "muscle": "넙다리네갈래근",
+      "muscle_en": "Quadriceps Femoris",
+      "meridian": "수태양소장경",
+      "meridian_short": "소장경",
+      "meridian_code": "SI",
+      "page": 140,
+      "spinal_reflex": [
+        "T10"
+      ],
+      "tapping_point": {
+        "name": "후계",
+        "code": "SI3"
+      },
+      "organ": "소장",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "14:00",
+      "peak_time_label": "오후 2시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M117 355 Q106 385 108 422 L118 472 L135 478 L143 458 L132 381 Z"
+      }
+    },
+    {
+      "no": 15,
+      "id": "rectus_abdominis",
+      "muscle": "배곧은근",
+      "muscle_en": "Rectus Abdominis",
+      "meridian": "수태양소장경",
+      "meridian_short": "소장경",
+      "meridian_code": "SI",
+      "page": 142,
+      "spinal_reflex": [
+        "T6"
+      ],
+      "tapping_point": {
+        "name": "후계",
+        "code": "SI3"
+      },
+      "organ": "소장",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "14:00",
+      "peak_time_label": "오후 2시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M139 209 L157 209 L157 309 L145 326 L136 298 Z"
+      }
+    },
+    {
+      "no": 16,
+      "id": "transverse_oblique_abdominals",
+      "muscle": "배가로근/배빗근",
+      "muscle_en": "Transverse & Oblique Abdominals",
+      "meridian": "수태양소장경",
+      "meridian_short": "소장경",
+      "meridian_code": "SI",
+      "page": 143,
+      "spinal_reflex": [
+        "T6"
+      ],
+      "tapping_point": {
+        "name": "후계",
+        "code": "SI3"
+      },
+      "organ": "소장",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "14:00",
+      "peak_time_label": "오후 2시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M108 250 L118 248 L118 305 L113 318 Q105 290 108 250 Z"
+      }
+    },
+    {
+      "no": 17,
+      "id": "fibularis_group",
+      "muscle": "종아리근",
+      "muscle_en": "Peroneus",
+      "meridian": "족태양방광경",
+      "meridian_short": "방광경",
+      "meridian_code": "BL",
+      "page": 150,
+      "spinal_reflex": [
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "지음",
+        "code": "BL67"
+      },
+      "organ": "방광",
+      "yin_yang": "양",
+      "element": "수",
+      "element_hanja": "水",
+      "peak_time": "16:00",
+      "peak_time_label": "오후 4시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M112 501 L122 506 L119 553 L115 594 L107 590 L106 548 Z"
+      }
+    },
+    {
+      "no": 18,
+      "id": "erector_spinae",
+      "muscle": "척추세움근",
+      "muscle_en": "Erector Spinae",
+      "meridian": "족태양방광경",
+      "meridian_short": "방광경",
+      "meridian_code": "BL",
+      "page": 152,
+      "spinal_reflex": [
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "지음",
+        "code": "BL67"
+      },
+      "organ": "방광",
+      "yin_yang": "양",
+      "element": "수",
+      "element_hanja": "水",
+      "peak_time": "16:00",
+      "peak_time_label": "오후 4시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M144 186 L154 184 L154 315 L141 324 L137 285 Z"
+      }
+    },
+    {
+      "no": 19,
+      "id": "tibialis_anterior",
+      "muscle": "앞정강근",
+      "muscle_en": "Tibialis Anterior",
+      "meridian": "족태양방광경",
+      "meridian_short": "방광경",
+      "meridian_code": "BL",
+      "page": 154,
+      "spinal_reflex": [
+        "L5"
+      ],
+      "tapping_point": {
+        "name": "지음",
+        "code": "BL67"
+      },
+      "organ": "방광",
+      "yin_yang": "양",
+      "element": "수",
+      "element_hanja": "水",
+      "peak_time": "16:00",
+      "peak_time_label": "오후 4시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M128 499 L141 502 L140 549 L133 609 L124 613 L125 563 Z"
+      }
+    },
+    {
+      "no": 20,
+      "id": "tibialis_posterior",
+      "muscle": "뒤정강근",
+      "muscle_en": "Tibialis Posterior",
+      "meridian": "족태양방광경",
+      "meridian_short": "방광경",
+      "meridian_code": "BL",
+      "page": 154,
+      "spinal_reflex": [
+        "L5"
+      ],
+      "tapping_point": {
+        "name": "지음",
+        "code": "BL67"
+      },
+      "organ": "방광",
+      "yin_yang": "양",
+      "element": "수",
+      "element_hanja": "水",
+      "peak_time": "16:00",
+      "peak_time_label": "오후 4시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M127 516 L136 520 L132 573 L125 609 L118 609 L123 567 Z"
+      }
+    },
+    {
+      "no": 21,
+      "id": "psoas_major",
+      "muscle": "허리근",
+      "muscle_en": "Psoas",
+      "meridian": "족소음신경",
+      "meridian_short": "신경",
+      "meridian_code": "KI",
+      "page": 160,
+      "spinal_reflex": [
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "부류",
+        "code": "KI7"
+      },
+      "organ": "신장",
+      "yin_yang": "음",
+      "element": "수",
+      "element_hanja": "水",
+      "peak_time": "18:00",
+      "peak_time_label": "오후 6시",
+      "svg": {
+        "view": "front",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M143 265 L151 269 L144 323 L132 352 L123 347 L137 309 Z"
+      }
+    },
+    {
+      "no": 22,
+      "id": "upper_trapezius",
+      "muscle": "등세모근 위부분",
+      "muscle_en": "Upper Trapezius",
+      "meridian": "족소음신경",
+      "meridian_short": "신경",
+      "meridian_code": "KI",
+      "page": 162,
+      "spinal_reflex": [
+        "C7"
+      ],
+      "tapping_point": {
+        "name": "부류",
+        "code": "KI7"
+      },
+      "organ": "눈, 귀",
+      "yin_yang": "음",
+      "element": "수",
+      "element_hanja": "水",
+      "peak_time": "18:00",
+      "peak_time_label": "오후 6시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M145 112 L158 122 L158 164 L108 151 L90 153 Z"
+      }
+    },
+    {
+      "no": 23,
+      "id": "iliacus",
+      "muscle": "엉덩근",
+      "muscle_en": "Iliacus",
+      "meridian": "족소음신경",
+      "meridian_short": "신경",
+      "meridian_code": "KI",
+      "page": 164,
+      "spinal_reflex": [
+        "T11"
+      ],
+      "tapping_point": {
+        "name": "부류",
+        "code": "KI7"
+      },
+      "organ": "돌막창자판막",
+      "yin_yang": "음",
+      "element": "수",
+      "element_hanja": "水",
+      "peak_time": "18:00",
+      "peak_time_label": "오후 6시",
+      "svg": {
+        "view": "front",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M111 312 Q127 306 141 317 L127 349 L117 345 Z"
+      }
+    },
+    {
+      "no": 24,
+      "id": "gluteus_medius",
+      "muscle": "중간볼기근",
+      "muscle_en": "Gluteus Medius",
+      "meridian": "수궐음심포경",
+      "meridian_short": "심포경",
+      "meridian_code": "PC",
+      "page": 170,
+      "spinal_reflex": [
+        "L5"
+      ],
+      "tapping_point": {
+        "name": "중충",
+        "code": "PC9"
+      },
+      "organ": "심포/성",
+      "yin_yang": "음",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "20:00",
+      "peak_time_label": "오후 8시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M119 310 Q103 318 101 339 L119 350 L146 329 L146 315 Z"
+      }
+    },
+    {
+      "no": 25,
+      "id": "hip_adductors",
+      "muscle": "모음근",
+      "muscle_en": "Adductors",
+      "meridian": "수궐음심포경",
+      "meridian_short": "심포경",
+      "meridian_code": "PC",
+      "page": 172,
+      "spinal_reflex": [
+        "L1"
+      ],
+      "tapping_point": {
+        "name": "중충",
+        "code": "PC9"
+      },
+      "organ": "심포/성",
+      "yin_yang": "음",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "20:00",
+      "peak_time_label": "오후 8시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M145 340 L156 350 L151 415 L142 447 L131 386 Z"
+      }
+    },
+    {
+      "no": 26,
+      "id": "piriformis",
+      "muscle": "궁둥구멍근",
+      "muscle_en": "Piriformis",
+      "meridian": "수궐음심포경",
+      "meridian_short": "심포경",
+      "meridian_code": "PC",
+      "page": 174,
+      "spinal_reflex": [
+        "S1"
+      ],
+      "tapping_point": {
+        "name": "중충",
+        "code": "PC9"
+      },
+      "organ": "심포/성",
+      "yin_yang": "음",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "20:00",
+      "peak_time_label": "오후 8시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M150 342 L153 354 L113 368 L108 357 Z"
+      }
+    },
+    {
+      "no": 27,
+      "id": "gluteus_maximus",
+      "muscle": "큰볼기근",
+      "muscle_en": "Gluteus Maximus",
+      "meridian": "수궐음심포경",
+      "meridian_short": "심포경",
+      "meridian_code": "PC",
+      "page": 176,
+      "spinal_reflex": [
+        "C2"
+      ],
+      "tapping_point": {
+        "name": "중충",
+        "code": "PC9"
+      },
+      "organ": "심포/성",
+      "yin_yang": "음",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "20:00",
+      "peak_time_label": "오후 8시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M146 332 Q120 332 105 347 L103 372 Q117 391 143 380 L157 365 L156 338 Z"
+      }
+    },
+    {
+      "no": 28,
+      "id": "teres_minor",
+      "muscle": "작은원근",
+      "muscle_en": "Teres Minor",
+      "meridian": "수소양삼초경",
+      "meridian_short": "삼초경",
+      "meridian_code": "TE",
+      "page": 182,
+      "spinal_reflex": [
+        "T2"
+      ],
+      "tapping_point": {
+        "name": "중저",
+        "code": "TE3"
+      },
+      "organ": "갑상샘",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "22:00",
+      "peak_time_label": "오후 10시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M109 177 L131 190 L125 199 L101 187 Z"
+      }
+    },
+    {
+      "no": 29,
+      "id": "sartorius",
+      "muscle": "넙다리빗근",
+      "muscle_en": "Sartorius",
+      "meridian": "수소양삼초경",
+      "meridian_short": "삼초경",
+      "meridian_code": "TE",
+      "page": 184,
+      "spinal_reflex": [
+        "T11"
+      ],
+      "tapping_point": {
+        "name": "중저",
+        "code": "TE3"
+      },
+      "organ": "삼초/부신",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "22:00",
+      "peak_time_label": "오후 10시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M116 330 L122 334 L151 458 L143 468 L132 415 Z"
+      }
+    },
+    {
+      "no": 30,
+      "id": "gracilis",
+      "muscle": "두덩정강근",
+      "muscle_en": "Gracilis",
+      "meridian": "수소양삼초경",
+      "meridian_short": "삼초경",
+      "meridian_code": "TE",
+      "page": 186,
+      "spinal_reflex": [
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "중저",
+        "code": "TE3"
+      },
+      "organ": "삼초/부신",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "22:00",
+      "peak_time_label": "오후 10시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M149 385 L156 388 L151 452 L143 479 L137 475 L143 432 Z"
+      }
+    },
+    {
+      "no": 31,
+      "id": "soleus",
+      "muscle": "가자미근",
+      "muscle_en": "Soleus",
+      "meridian": "수소양삼초경",
+      "meridian_short": "삼초경",
+      "meridian_code": "TE",
+      "page": 188,
+      "spinal_reflex": [
+        "T11",
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "중저",
+        "code": "TE3"
+      },
+      "organ": "삼초/부신",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "22:00",
+      "peak_time_label": "오후 10시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M109 531 L139 534 L135 571 L126 600 L117 599 L108 570 Z"
+      }
+    },
+    {
+      "no": 32,
+      "id": "gastrocnemius",
+      "muscle": "장딴지근",
+      "muscle_en": "Gastrocnemius",
+      "meridian": "수소양삼초경",
+      "meridian_short": "삼초경",
+      "meridian_code": "TE",
+      "page": 190,
+      "spinal_reflex": [
+        "T11",
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "중저",
+        "code": "TE3"
+      },
+      "organ": "삼초/부신",
+      "yin_yang": "양",
+      "element": "화",
+      "element_hanja": "火",
+      "peak_time": "22:00",
+      "peak_time_label": "오후 10시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M116 501 Q103 514 108 546 L119 568 L132 557 Q143 530 135 505 Z"
+      }
+    },
+    {
+      "no": 33,
+      "id": "anterior_deltoid",
+      "muscle": "어깨세모근 빗장부분",
+      "muscle_en": "Anterior Deltoid",
+      "meridian": "족소양담경",
+      "meridian_short": "담경",
+      "meridian_code": "GB",
+      "page": 196,
+      "spinal_reflex": [
+        "T4"
+      ],
+      "tapping_point": {
+        "name": "협계",
+        "code": "GB43"
+      },
+      "organ": "담낭",
+      "yin_yang": "양",
+      "element": "목",
+      "element_hanja": "木",
+      "peak_time": "00:00",
+      "peak_time_label": "밤 12시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M111 144 Q85 141 75 168 L73 197 Q91 191 101 171 Z"
+      }
+    },
+    {
+      "no": 34,
+      "id": "popliteus",
+      "muscle": "오금근",
+      "muscle_en": "Popliteus",
+      "meridian": "족소양담경",
+      "meridian_short": "담경",
+      "meridian_code": "GB",
+      "page": 198,
+      "spinal_reflex": [
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "협계",
+        "code": "GB43"
+      },
+      "organ": "담낭",
+      "yin_yang": "양",
+      "element": "목",
+      "element_hanja": "木",
+      "peak_time": "00:00",
+      "peak_time_label": "밤 12시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M115 484 L139 490 L121 508 L111 502 Z"
+      }
+    },
+    {
+      "no": 35,
+      "id": "pectoralis_major_sternal",
+      "muscle": "큰가슴근 복장갈비부분",
+      "muscle_en": "Pectoralis Major Sternal",
+      "meridian": "족궐음간경",
+      "meridian_short": "간경",
+      "meridian_code": "LR",
+      "page": 204,
+      "spinal_reflex": [
+        "T5"
+      ],
+      "tapping_point": {
+        "name": "곡천",
+        "code": "LR8"
+      },
+      "organ": "간",
+      "yin_yang": "음",
+      "element": "목",
+      "element_hanja": "木",
+      "peak_time": "02:00",
+      "peak_time_label": "오전 2시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M156 168 L113 177 L94 165 Q100 191 122 204 L156 202 Z"
+      }
+    },
+    {
+      "no": 36,
+      "id": "rhomboids",
+      "muscle": "마름근",
+      "muscle_en": "Rhomboids",
+      "meridian": "족궐음간경",
+      "meridian_short": "간경",
+      "meridian_code": "LR",
+      "page": 206,
+      "spinal_reflex": [
+        "T5"
+      ],
+      "tapping_point": {
+        "name": "곡천",
+        "code": "LR8"
+      },
+      "organ": "간",
+      "yin_yang": "음",
+      "element": "목",
+      "element_hanja": "木",
+      "peak_time": "02:00",
+      "peak_time_label": "오전 2시",
+      "svg": {
+        "view": "back",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M154 153 L154 195 L125 185 L116 171 Z"
+      }
+    },
+    {
+      "no": 37,
+      "id": "serratus_anterior",
+      "muscle": "앞톱니근",
+      "muscle_en": "Serratus Anterior",
+      "meridian": "수태음폐경",
+      "meridian_short": "폐경",
+      "meridian_code": "LU",
+      "page": 212,
+      "spinal_reflex": [
+        "T3",
+        "T4"
+      ],
+      "tapping_point": {
+        "name": "태연",
+        "code": "LU9"
+      },
+      "organ": "폐",
+      "yin_yang": "음",
+      "element": "금",
+      "element_hanja": "金",
+      "peak_time": "04:00",
+      "peak_time_label": "오전 4시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M112 202 L131 211 L121 218 L132 225 L120 233 L131 239 L117 247 L107 229 Z"
+      }
+    },
+    {
+      "no": 38,
+      "id": "coracobrachialis",
+      "muscle": "부리위팔근",
+      "muscle_en": "Coracobrachialis",
+      "meridian": "수태음폐경",
+      "meridian_short": "폐경",
+      "meridian_code": "LU",
+      "page": 214,
+      "spinal_reflex": [
+        "T2"
+      ],
+      "tapping_point": {
+        "name": "태연",
+        "code": "LU9"
+      },
+      "organ": "폐",
+      "yin_yang": "음",
+      "element": "금",
+      "element_hanja": "金",
+      "peak_time": "04:00",
+      "peak_time_label": "오전 4시",
+      "svg": {
+        "view": "front",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M99 167 L105 177 L88 232 L80 227 Z"
+      }
+    },
+    {
+      "no": 39,
+      "id": "deltoid",
+      "muscle": "어깨세모근",
+      "muscle_en": "Deltoids",
+      "meridian": "수태음폐경",
+      "meridian_short": "폐경",
+      "meridian_code": "LU",
+      "page": 216,
+      "spinal_reflex": [
+        "T3",
+        "T4"
+      ],
+      "tapping_point": {
+        "name": "태연",
+        "code": "LU9"
+      },
+      "organ": "폐",
+      "yin_yang": "음",
+      "element": "금",
+      "element_hanja": "金",
+      "peak_time": "04:00",
+      "peak_time_label": "오전 4시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M109 145 Q85 141 75 166 L73 196 Q91 193 101 172 Z"
+      }
+    },
+    {
+      "no": 40,
+      "id": "diaphragm",
+      "muscle": "가로막",
+      "muscle_en": "Diaphragm",
+      "meridian": "수태음폐경",
+      "meridian_short": "폐경",
+      "meridian_code": "LU",
+      "page": 218,
+      "spinal_reflex": [
+        "T12"
+      ],
+      "tapping_point": {
+        "name": "태연",
+        "code": "LU9"
+      },
+      "organ": "폐",
+      "yin_yang": "음",
+      "element": "금",
+      "element_hanja": "金",
+      "peak_time": "04:00",
+      "peak_time_label": "오전 4시",
+      "svg": {
+        "view": "front",
+        "layer": "deep",
+        "bilateral": false,
+        "path": "M116 235 Q160 198 204 235 L200 245 Q160 217 120 245 Z"
+      }
+    },
+    {
+      "no": 41,
+      "id": "tensor_fasciae_latae",
+      "muscle": "넙다리근막긴장근",
+      "muscle_en": "Tensor Fasciae Latae",
+      "meridian": "수양명대장경",
+      "meridian_short": "대장경",
+      "meridian_code": "LI",
+      "page": 224,
+      "spinal_reflex": [
+        "L2"
+      ],
+      "tapping_point": {
+        "name": "곡지",
+        "code": "LI11"
+      },
+      "organ": "대장",
+      "yin_yang": "양",
+      "element": "금",
+      "element_hanja": "金",
+      "peak_time": "06:00",
+      "peak_time_label": "오전 6시",
+      "svg": {
+        "view": "front",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M112 324 Q97 336 101 369 L110 385 L122 351 Z"
+      }
+    },
+    {
+      "no": 42,
+      "id": "hamstrings",
+      "muscle": "뒤넙다리근",
+      "muscle_en": "Hamstrings",
+      "meridian": "수양명대장경",
+      "meridian_short": "대장경",
+      "meridian_code": "LI",
+      "page": 226,
+      "spinal_reflex": [
+        "L4",
+        "L5"
+      ],
+      "tapping_point": {
+        "name": "곡지",
+        "code": "LI11"
+      },
+      "organ": "대장",
+      "yin_yang": "양",
+      "element": "금",
+      "element_hanja": "金",
+      "peak_time": "06:00",
+      "peak_time_label": "오전 6시",
+      "svg": {
+        "view": "back",
+        "layer": "superficial",
+        "bilateral": true,
+        "path": "M109 387 L138 387 L143 426 L135 476 L118 479 L108 438 Z"
+      }
+    },
+    {
+      "no": 43,
+      "id": "quadratus_lumborum",
+      "muscle": "허리네모근",
+      "muscle_en": "Quadratus Lumborum",
+      "meridian": "수양명대장경",
+      "meridian_short": "대장경",
+      "meridian_code": "LI",
+      "page": 228,
+      "spinal_reflex": [
+        "L4",
+        "L5"
+      ],
+      "tapping_point": {
+        "name": "곡지",
+        "code": "LI11"
+      },
+      "organ": "척추",
+      "yin_yang": "양",
+      "element": "금",
+      "element_hanja": "金",
+      "peak_time": "06:00",
+      "peak_time_label": "오전 6시",
+      "svg": {
+        "view": "front",
+        "layer": "deep",
+        "bilateral": true,
+        "path": "M119 255 L132 253 L136 302 L118 308 Z"
+      }
+    }
+  ]
+}

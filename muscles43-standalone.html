@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>43개 근육 — 경락 순서 · 앞면/뒷면</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #f4f6fa; color: #243047;
+         font-family: system-ui, "Noto Sans KR", sans-serif; }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  .note { color: #647089; line-height: 1.7; font-size: 14px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+  button, select { padding: 9px 12px; border: 1px solid #ccd4e2; border-radius: 8px;
+                   background: white; color: #243047; font: inherit; font-size: 14px; }
+  button { cursor: pointer; }
+  button:hover { background: #edf3ff; }
+  button:disabled { cursor: default; opacity: .45; }
+  .layout { display: grid; grid-template-columns: minmax(380px, 1fr) 330px; gap: 18px; align-items: start; }
+  .panel { background: white; border: 1px solid #e1e6ef; border-radius: 14px; padding: 16px; }
+  #canvas svg { width: 100%; height: auto; display: block; }
+  #list { max-height: 760px; overflow: auto; }
+  .group { margin: 10px 0 4px; font-size: 13px; font-weight: 700; color: #4a5672; }
+  .item { display: block; width: 100%; text-align: left; margin-bottom: 4px; font-size: 13px; padding: 7px 10px; }
+  .item.active { background: #ffead1; border-color: #ed9639; }
+  .small { font-size: 12px; color: #6d7890; }
+  #info { min-height: 74px; line-height: 1.6; margin-bottom: 12px; }
+  #info table { border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+  #info td { padding: 1px 12px 1px 0; }
+  #info td:first-child { color: #6d7890; }
+  #legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 8px; }
+  #legend span::before { content: ""; display: inline-block; width: 11px; height: 11px;
+                         border-radius: 3px; margin-right: 4px; vertical-align: -1px;
+                         background: var(--c); border: 1px solid #0003; }
+  .tablewrap { overflow: auto; margin-top: 18px; }
+  table.data { border-collapse: collapse; width: 100%; font-size: 13px; background: white; }
+  table.data th, table.data td { border: 1px solid #e1e6ef; padding: 6px 8px; white-space: nowrap; }
+  table.data th { background: #eef2f8; position: sticky; top: 0; }
+  table.data tr { cursor: pointer; }
+  table.data tr.active td { background: #ffead1; }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 12px; border: 1px solid #0002; }
+  @media (max-width: 820px) { body { padding: 12px; } .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<h1>43개 근육 · 경락 순서</h1>
+<div class="note">
+  Touch for Health 근육 표(344–345쪽) 데이터 + 프로그램 UI용 간략 위치 도식입니다. 의료용 해부도가 아닙니다.<br>
+  좌우 근육은 하나의 항목으로 묶었고, 점선은 깊은 층 근육의 대략적인 위치입니다.
+</div>
+
+<div class="toolbar">
+  <select id="picker" aria-label="근육 선택"></select>
+  <select id="colorMode" aria-label="색상 기준">
+    <option value="element">색상: 오행</option>
+    <option value="layer">색상: 표면/깊은 층</option>
+  </select>
+  <select id="meridianFilter" aria-label="경락 필터"></select>
+  <button id="clear">선택 해제</button>
+  <button id="saveAll">앞뒤 전체 SVG</button>
+  <button id="saveFront">앞면 SVG</button>
+  <button id="saveBack">뒷면 SVG</button>
+  <button id="saveSelected" disabled>선택 근육 SVG</button>
+</div>
+
+<div class="layout">
+  <div class="panel">
+    <div id="info">근육, 목록 또는 아래 표를 선택하세요.</div>
+    <div id="canvas"></div>
+    <div id="legend"></div>
+  </div>
+  <div class="panel">
+    <strong>경락 순서 — 43개</strong>
+    <div id="list"></div>
+  </div>
+</div>
+
+<div class="panel tablewrap">
+  <strong>경락 순서 근육 표</strong>
+  <table class="data" id="dataTable"></table>
+</div>
+
+<script>
+window.MUSCLES43 = {"title":"Touch for Health 근육 43개 — 경락 순서","source":"TOUCH FOR HEALTH 344–345쪽 표 (3번 표의 오타 3곳 수정 반영)","note_svg":"svg.path는 프로그램 UI용 간략 위치 도식이며 의료용 해부도가 아닙니다. 좌표계 320×680, 중심선 x=160, bilateral=true이면 좌우 대칭 복제.","muscles":[{"no":1,"id":"supraspinatus","muscle":"가시위근","muscle_en":"Supraspinatus","meridian":"임맥","meridian_short":"임맥","meridian_code":"CV","page":98,"spinal_reflex":["C1","C2"],"tapping_point":null,"organ":"뇌","yin_yang":"음","element":"포괄적","element_hanja":"","peak_time":"20:00","peak_time_label":"오후 8시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M112 151 L139 157 L128 168 L101 163 Z"}},{"no":2,"id":"teres_major","muscle":"큰원근","muscle_en":"Teres Major","meridian":"독맥","meridian_short":"독맥","meridian_code":"GV","page":104,"spinal_reflex":["T2"],"tapping_point":null,"organ":"척추","yin_yang":"양","element":"포괄적","element_hanja":"","peak_time":"12:00","peak_time_label":"낮 12시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M110 190 L132 204 L111 215 L94 204 Z"}},{"no":3,"id":"pectoralis_major_clavicular","muscle":"큰가슴근 빗장부분","muscle_en":"Pectoralis Major Clavicular","meridian":"족양명위경","meridian_short":"위경","meridian_code":"ST","page":110,"spinal_reflex":["T5"],"tapping_point":{"name":"해계","code":"ST41"},"organ":"위","yin_yang":"양","element":"토","element_hanja":"土","peak_time":"08:00","peak_time_label":"오전 8시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M156 148 L119 143 Q101 146 91 160 L111 175 L156 164 Z"}},{"no":4,"id":"levator_scapulae","muscle":"어깨올림근","muscle_en":"Levator Scapulae","meridian":"족양명위경","meridian_short":"위경","meridian_code":"ST","page":112,"spinal_reflex":["C5","T8"],"tapping_point":{"name":"해계","code":"ST41"},"organ":"위","yin_yang":"양","element":"토","element_hanja":"土","peak_time":"08:00","peak_time_label":"오전 8시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M142 112 L149 118 L127 173 L118 168 Z"}},{"no":5,"id":"anterior_neck_flexors","muscle":"목굽힘근육","muscle_en":"Anterior Neck Flexors","meridian":"족양명위경","meridian_short":"위경","meridian_code":"ST","page":114,"spinal_reflex":["C2"],"tapping_point":{"name":"해계","code":"ST41"},"organ":"부비동","yin_yang":"양","element":"토","element_hanja":"土","peak_time":"08:00","peak_time_label":"오전 8시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M148 99 Q134 108 127 136 L145 147 L156 119 Z"}},{"no":6,"id":"posterior_neck_extensors","muscle":"목폄근육","muscle_en":"Posterior Neck Extensors","meridian":"족양명위경","meridian_short":"위경","meridian_code":"ST","page":114,"spinal_reflex":["C2"],"tapping_point":{"name":"해계","code":"ST41"},"organ":"부비동","yin_yang":"양","element":"토","element_hanja":"土","peak_time":"08:00","peak_time_label":"오전 8시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M148 98 L157 103 L157 142 L138 145 L130 133 Z"}},{"no":7,"id":"brachioradialis","muscle":"위팔노근","muscle_en":"Brachioradialis","meridian":"족양명위경","meridian_short":"위경","meridian_code":"ST","page":116,"spinal_reflex":["T12"],"tapping_point":{"name":"해계","code":"ST41"},"organ":"위","yin_yang":"양","element":"토","element_hanja":"土","peak_time":"08:00","peak_time_label":"오전 8시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M71 257 L61 277 L48 345 L57 351 L75 292 Z"}},{"no":8,"id":"latissimus_dorsi","muscle":"넓은등근","muscle_en":"Latissimus Dorsi","meridian":"족태음비경","meridian_short":"비경","meridian_code":"SP","page":122,"spinal_reflex":["T7"],"tapping_point":{"name":"대도","code":"SP2"},"organ":"이자","yin_yang":"음","element":"토","element_hanja":"土","peak_time":"10:00","peak_time_label":"오전 10시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M104 211 L130 220 L156 251 L155 314 L120 300 L107 264 Z"}},{"no":9,"id":"lower_trapezius","muscle":"등세모근 아래부분","muscle_en":"Lower Trapezius","meridian":"족태음비경","meridian_short":"비경","meridian_code":"SP","page":124,"spinal_reflex":["T6"],"tapping_point":{"name":"대도","code":"SP2"},"organ":"지라","yin_yang":"음","element":"토","element_hanja":"土","peak_time":"10:00","peak_time_label":"오전 10시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M158 201 L113 176 L130 214 L158 247 Z"}},{"no":10,"id":"middle_trapezius","muscle":"등세모근 중간부분","muscle_en":"Middle Trapezius","meridian":"족태음비경","meridian_short":"비경","meridian_code":"SP","page":124,"spinal_reflex":["T5","T6"],"tapping_point":{"name":"대도","code":"SP2"},"organ":"지라","yin_yang":"음","element":"토","element_hanja":"土","peak_time":"10:00","peak_time_label":"오전 10시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M158 167 L112 153 L102 170 L158 197 Z"}},{"no":11,"id":"opponens_pollicis","muscle":"엄지맞섬근","muscle_en":"Opponens Pollicis","meridian":"족태음비경","meridian_short":"비경","meridian_code":"SP","page":126,"spinal_reflex":["C4"],"tapping_point":{"name":"대도","code":"SP2"},"organ":"지라","yin_yang":"음","element":"토","element_hanja":"土","peak_time":"10:00","peak_time_label":"오전 10시","svg":{"view":"front","layer":"deep","bilateral":true,"path":"M48 365 L38 379 L43 391 L54 379 Z"}},{"no":12,"id":"triceps_brachii","muscle":"위팔세갈래근","muscle_en":"Triceps Brachii","meridian":"족태음비경","meridian_short":"비경","meridian_code":"SP","page":128,"spinal_reflex":["T1"],"tapping_point":{"name":"대도","code":"SP2"},"organ":"이자","yin_yang":"음","element":"토","element_hanja":"土","peak_time":"10:00","peak_time_label":"오전 10시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M83 193 L97 201 L93 232 L79 258 L68 251 L70 220 Z"}},{"no":13,"id":"subscapularis","muscle":"어깨밑근","muscle_en":"Subscapularis","meridian":"수소음심경","meridian_short":"심경","meridian_code":"HT","page":134,"spinal_reflex":["T2"],"tapping_point":{"name":"소충","code":"HT9"},"organ":"심장","yin_yang":"음","element":"화","element_hanja":"火","peak_time":"12:00","peak_time_label":"낮 12시","svg":{"view":"front","layer":"deep","bilateral":true,"path":"M111 151 L137 164 L129 198 L105 182 Z"}},{"no":14,"id":"quadriceps_femoris","muscle":"넙다리네갈래근","muscle_en":"Quadriceps Femoris","meridian":"수태양소장경","meridian_short":"소장경","meridian_code":"SI","page":140,"spinal_reflex":["T10"],"tapping_point":{"name":"후계","code":"SI3"},"organ":"소장","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"14:00","peak_time_label":"오후 2시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M117 355 Q106 385 108 422 L118 472 L135 478 L143 458 L132 381 Z"}},{"no":15,"id":"rectus_abdominis","muscle":"배곧은근","muscle_en":"Rectus Abdominis","meridian":"수태양소장경","meridian_short":"소장경","meridian_code":"SI","page":142,"spinal_reflex":["T6"],"tapping_point":{"name":"후계","code":"SI3"},"organ":"소장","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"14:00","peak_time_label":"오후 2시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M139 209 L157 209 L157 309 L145 326 L136 298 Z"}},{"no":16,"id":"transverse_oblique_abdominals","muscle":"배가로근/배빗근","muscle_en":"Transverse & Oblique Abdominals","meridian":"수태양소장경","meridian_short":"소장경","meridian_code":"SI","page":143,"spinal_reflex":["T6"],"tapping_point":{"name":"후계","code":"SI3"},"organ":"소장","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"14:00","peak_time_label":"오후 2시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M108 250 L118 248 L118 305 L113 318 Q105 290 108 250 Z"}},{"no":17,"id":"fibularis_group","muscle":"종아리근","muscle_en":"Peroneus","meridian":"족태양방광경","meridian_short":"방광경","meridian_code":"BL","page":150,"spinal_reflex":["T12"],"tapping_point":{"name":"지음","code":"BL67"},"organ":"방광","yin_yang":"양","element":"수","element_hanja":"水","peak_time":"16:00","peak_time_label":"오후 4시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M112 501 L122 506 L119 553 L115 594 L107 590 L106 548 Z"}},{"no":18,"id":"erector_spinae","muscle":"척추세움근","muscle_en":"Erector Spinae","meridian":"족태양방광경","meridian_short":"방광경","meridian_code":"BL","page":152,"spinal_reflex":["T12"],"tapping_point":{"name":"지음","code":"BL67"},"organ":"방광","yin_yang":"양","element":"수","element_hanja":"水","peak_time":"16:00","peak_time_label":"오후 4시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M144 186 L154 184 L154 315 L141 324 L137 285 Z"}},{"no":19,"id":"tibialis_anterior","muscle":"앞정강근","muscle_en":"Tibialis Anterior","meridian":"족태양방광경","meridian_short":"방광경","meridian_code":"BL","page":154,"spinal_reflex":["L5"],"tapping_point":{"name":"지음","code":"BL67"},"organ":"방광","yin_yang":"양","element":"수","element_hanja":"水","peak_time":"16:00","peak_time_label":"오후 4시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M128 499 L141 502 L140 549 L133 609 L124 613 L125 563 Z"}},{"no":20,"id":"tibialis_posterior","muscle":"뒤정강근","muscle_en":"Tibialis Posterior","meridian":"족태양방광경","meridian_short":"방광경","meridian_code":"BL","page":154,"spinal_reflex":["L5"],"tapping_point":{"name":"지음","code":"BL67"},"organ":"방광","yin_yang":"양","element":"수","element_hanja":"水","peak_time":"16:00","peak_time_label":"오후 4시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M127 516 L136 520 L132 573 L125 609 L118 609 L123 567 Z"}},{"no":21,"id":"psoas_major","muscle":"허리근","muscle_en":"Psoas","meridian":"족소음신경","meridian_short":"신경","meridian_code":"KI","page":160,"spinal_reflex":["T12"],"tapping_point":{"name":"부류","code":"KI7"},"organ":"신장","yin_yang":"음","element":"수","element_hanja":"水","peak_time":"18:00","peak_time_label":"오후 6시","svg":{"view":"front","layer":"deep","bilateral":true,"path":"M143 265 L151 269 L144 323 L132 352 L123 347 L137 309 Z"}},{"no":22,"id":"upper_trapezius","muscle":"등세모근 위부분","muscle_en":"Upper Trapezius","meridian":"족소음신경","meridian_short":"신경","meridian_code":"KI","page":162,"spinal_reflex":["C7"],"tapping_point":{"name":"부류","code":"KI7"},"organ":"눈, 귀","yin_yang":"음","element":"수","element_hanja":"水","peak_time":"18:00","peak_time_label":"오후 6시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M145 112 L158 122 L158 164 L108 151 L90 153 Z"}},{"no":23,"id":"iliacus","muscle":"엉덩근","muscle_en":"Iliacus","meridian":"족소음신경","meridian_short":"신경","meridian_code":"KI","page":164,"spinal_reflex":["T11"],"tapping_point":{"name":"부류","code":"KI7"},"organ":"돌막창자판막","yin_yang":"음","element":"수","element_hanja":"水","peak_time":"18:00","peak_time_label":"오후 6시","svg":{"view":"front","layer":"deep","bilateral":true,"path":"M111 312 Q127 306 141 317 L127 349 L117 345 Z"}},{"no":24,"id":"gluteus_medius","muscle":"중간볼기근","muscle_en":"Gluteus Medius","meridian":"수궐음심포경","meridian_short":"심포경","meridian_code":"PC","page":170,"spinal_reflex":["L5"],"tapping_point":{"name":"중충","code":"PC9"},"organ":"심포/성","yin_yang":"음","element":"화","element_hanja":"火","peak_time":"20:00","peak_time_label":"오후 8시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M119 310 Q103 318 101 339 L119 350 L146 329 L146 315 Z"}},{"no":25,"id":"hip_adductors","muscle":"모음근","muscle_en":"Adductors","meridian":"수궐음심포경","meridian_short":"심포경","meridian_code":"PC","page":172,"spinal_reflex":["L1"],"tapping_point":{"name":"중충","code":"PC9"},"organ":"심포/성","yin_yang":"음","element":"화","element_hanja":"火","peak_time":"20:00","peak_time_label":"오후 8시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M145 340 L156 350 L151 415 L142 447 L131 386 Z"}},{"no":26,"id":"piriformis","muscle":"궁둥구멍근","muscle_en":"Piriformis","meridian":"수궐음심포경","meridian_short":"심포경","meridian_code":"PC","page":174,"spinal_reflex":["S1"],"tapping_point":{"name":"중충","code":"PC9"},"organ":"심포/성","yin_yang":"음","element":"화","element_hanja":"火","peak_time":"20:00","peak_time_label":"오후 8시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M150 342 L153 354 L113 368 L108 357 Z"}},{"no":27,"id":"gluteus_maximus","muscle":"큰볼기근","muscle_en":"Gluteus Maximus","meridian":"수궐음심포경","meridian_short":"심포경","meridian_code":"PC","page":176,"spinal_reflex":["C2"],"tapping_point":{"name":"중충","code":"PC9"},"organ":"심포/성","yin_yang":"음","element":"화","element_hanja":"火","peak_time":"20:00","peak_time_label":"오후 8시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M146 332 Q120 332 105 347 L103 372 Q117 391 143 380 L157 365 L156 338 Z"}},{"no":28,"id":"teres_minor","muscle":"작은원근","muscle_en":"Teres Minor","meridian":"수소양삼초경","meridian_short":"삼초경","meridian_code":"TE","page":182,"spinal_reflex":["T2"],"tapping_point":{"name":"중저","code":"TE3"},"organ":"갑상샘","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"22:00","peak_time_label":"오후 10시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M109 177 L131 190 L125 199 L101 187 Z"}},{"no":29,"id":"sartorius","muscle":"넙다리빗근","muscle_en":"Sartorius","meridian":"수소양삼초경","meridian_short":"삼초경","meridian_code":"TE","page":184,"spinal_reflex":["T11"],"tapping_point":{"name":"중저","code":"TE3"},"organ":"삼초/부신","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"22:00","peak_time_label":"오후 10시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M116 330 L122 334 L151 458 L143 468 L132 415 Z"}},{"no":30,"id":"gracilis","muscle":"두덩정강근","muscle_en":"Gracilis","meridian":"수소양삼초경","meridian_short":"삼초경","meridian_code":"TE","page":186,"spinal_reflex":["T12"],"tapping_point":{"name":"중저","code":"TE3"},"organ":"삼초/부신","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"22:00","peak_time_label":"오후 10시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M149 385 L156 388 L151 452 L143 479 L137 475 L143 432 Z"}},{"no":31,"id":"soleus","muscle":"가자미근","muscle_en":"Soleus","meridian":"수소양삼초경","meridian_short":"삼초경","meridian_code":"TE","page":188,"spinal_reflex":["T11","T12"],"tapping_point":{"name":"중저","code":"TE3"},"organ":"삼초/부신","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"22:00","peak_time_label":"오후 10시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M109 531 L139 534 L135 571 L126 600 L117 599 L108 570 Z"}},{"no":32,"id":"gastrocnemius","muscle":"장딴지근","muscle_en":"Gastrocnemius","meridian":"수소양삼초경","meridian_short":"삼초경","meridian_code":"TE","page":190,"spinal_reflex":["T11","T12"],"tapping_point":{"name":"중저","code":"TE3"},"organ":"삼초/부신","yin_yang":"양","element":"화","element_hanja":"火","peak_time":"22:00","peak_time_label":"오후 10시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M116 501 Q103 514 108 546 L119 568 L132 557 Q143 530 135 505 Z"}},{"no":33,"id":"anterior_deltoid","muscle":"어깨세모근 빗장부분","muscle_en":"Anterior Deltoid","meridian":"족소양담경","meridian_short":"담경","meridian_code":"GB","page":196,"spinal_reflex":["T4"],"tapping_point":{"name":"협계","code":"GB43"},"organ":"담낭","yin_yang":"양","element":"목","element_hanja":"木","peak_time":"00:00","peak_time_label":"밤 12시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M111 144 Q85 141 75 168 L73 197 Q91 191 101 171 Z"}},{"no":34,"id":"popliteus","muscle":"오금근","muscle_en":"Popliteus","meridian":"족소양담경","meridian_short":"담경","meridian_code":"GB","page":198,"spinal_reflex":["T12"],"tapping_point":{"name":"협계","code":"GB43"},"organ":"담낭","yin_yang":"양","element":"목","element_hanja":"木","peak_time":"00:00","peak_time_label":"밤 12시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M115 484 L139 490 L121 508 L111 502 Z"}},{"no":35,"id":"pectoralis_major_sternal","muscle":"큰가슴근 복장갈비부분","muscle_en":"Pectoralis Major Sternal","meridian":"족궐음간경","meridian_short":"간경","meridian_code":"LR","page":204,"spinal_reflex":["T5"],"tapping_point":{"name":"곡천","code":"LR8"},"organ":"간","yin_yang":"음","element":"목","element_hanja":"木","peak_time":"02:00","peak_time_label":"오전 2시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M156 168 L113 177 L94 165 Q100 191 122 204 L156 202 Z"}},{"no":36,"id":"rhomboids","muscle":"마름근","muscle_en":"Rhomboids","meridian":"족궐음간경","meridian_short":"간경","meridian_code":"LR","page":206,"spinal_reflex":["T5"],"tapping_point":{"name":"곡천","code":"LR8"},"organ":"간","yin_yang":"음","element":"목","element_hanja":"木","peak_time":"02:00","peak_time_label":"오전 2시","svg":{"view":"back","layer":"deep","bilateral":true,"path":"M154 153 L154 195 L125 185 L116 171 Z"}},{"no":37,"id":"serratus_anterior","muscle":"앞톱니근","muscle_en":"Serratus Anterior","meridian":"수태음폐경","meridian_short":"폐경","meridian_code":"LU","page":212,"spinal_reflex":["T3","T4"],"tapping_point":{"name":"태연","code":"LU9"},"organ":"폐","yin_yang":"음","element":"금","element_hanja":"金","peak_time":"04:00","peak_time_label":"오전 4시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M112 202 L131 211 L121 218 L132 225 L120 233 L131 239 L117 247 L107 229 Z"}},{"no":38,"id":"coracobrachialis","muscle":"부리위팔근","muscle_en":"Coracobrachialis","meridian":"수태음폐경","meridian_short":"폐경","meridian_code":"LU","page":214,"spinal_reflex":["T2"],"tapping_point":{"name":"태연","code":"LU9"},"organ":"폐","yin_yang":"음","element":"금","element_hanja":"金","peak_time":"04:00","peak_time_label":"오전 4시","svg":{"view":"front","layer":"deep","bilateral":true,"path":"M99 167 L105 177 L88 232 L80 227 Z"}},{"no":39,"id":"deltoid","muscle":"어깨세모근","muscle_en":"Deltoids","meridian":"수태음폐경","meridian_short":"폐경","meridian_code":"LU","page":216,"spinal_reflex":["T3","T4"],"tapping_point":{"name":"태연","code":"LU9"},"organ":"폐","yin_yang":"음","element":"금","element_hanja":"金","peak_time":"04:00","peak_time_label":"오전 4시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M109 145 Q85 141 75 166 L73 196 Q91 193 101 172 Z"}},{"no":40,"id":"diaphragm","muscle":"가로막","muscle_en":"Diaphragm","meridian":"수태음폐경","meridian_short":"폐경","meridian_code":"LU","page":218,"spinal_reflex":["T12"],"tapping_point":{"name":"태연","code":"LU9"},"organ":"폐","yin_yang":"음","element":"금","element_hanja":"金","peak_time":"04:00","peak_time_label":"오전 4시","svg":{"view":"front","layer":"deep","bilateral":false,"path":"M116 235 Q160 198 204 235 L200 245 Q160 217 120 245 Z"}},{"no":41,"id":"tensor_fasciae_latae","muscle":"넙다리근막긴장근","muscle_en":"Tensor Fasciae Latae","meridian":"수양명대장경","meridian_short":"대장경","meridian_code":"LI","page":224,"spinal_reflex":["L2"],"tapping_point":{"name":"곡지","code":"LI11"},"organ":"대장","yin_yang":"양","element":"금","element_hanja":"金","peak_time":"06:00","peak_time_label":"오전 6시","svg":{"view":"front","layer":"superficial","bilateral":true,"path":"M112 324 Q97 336 101 369 L110 385 L122 351 Z"}},{"no":42,"id":"hamstrings","muscle":"뒤넙다리근","muscle_en":"Hamstrings","meridian":"수양명대장경","meridian_short":"대장경","meridian_code":"LI","page":226,"spinal_reflex":["L4","L5"],"tapping_point":{"name":"곡지","code":"LI11"},"organ":"대장","yin_yang":"양","element":"금","element_hanja":"金","peak_time":"06:00","peak_time_label":"오전 6시","svg":{"view":"back","layer":"superficial","bilateral":true,"path":"M109 387 L138 387 L143 426 L135 476 L118 479 L108 438 Z"}},{"no":43,"id":"quadratus_lumborum","muscle":"허리네모근","muscle_en":"Quadratus Lumborum","meridian":"수양명대장경","meridian_short":"대장경","meridian_code":"LI","page":228,"spinal_reflex":["L4","L5"],"tapping_point":{"name":"곡지","code":"LI11"},"organ":"척추","yin_yang":"양","element":"금","element_hanja":"金","peak_time":"06:00","peak_time_label":"오전 6시","svg":{"view":"front","layer":"deep","bilateral":true,"path":"M119 255 L132 253 L136 302 L118 308 Z"}}]};
+</script>
+<script>
+const DATA = window.MUSCLES43;
+const muscles = DATA.muscles;
+const byId = Object.fromEntries(muscles.map(m => [m.id, m]));
+
+const NS = "http://www.w3.org/2000/svg";
+const ELEMENT_COLORS = { "토": "#e6c04a", "화": "#d0473f", "금": "#e9ecf1", "수": "#3d68b0", "목": "#3f8a52", "포괄적": "#6f56b3" };
+const LAYER_COLORS = { superficial: "#d97d79", deep: "#7899bd" };
+const SELECTED = "#ff8a00";
+let selected = null;
+
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+const label = m => `${String(m.no).padStart(2, "0")}. ${m.muscle}`;
+const tapping = m => m.tapping_point ? `${m.tapping_point.name}(${m.tapping_point.code})` : "없음";
+const elementText = m => m.element_hanja ? `${m.element}(${m.element_hanja})` : m.element;
+
+function baseFill(m) {
+  return document.querySelector("#colorMode").value === "element"
+    ? ELEMENT_COLORS[m.element] : LAYER_COLORS[m.svg.layer];
+}
+
+function svgText(x, y, value, size = 16) {
+  const n = el("text", { x, y, "text-anchor": "middle", "font-family": "sans-serif", "font-size": size, fill: "#334155" });
+  n.textContent = value;
+  return n;
+}
+
+function bodyOutline() {
+  const style = { fill: "#f1eeeb", stroke: "#a8adb6", "stroke-width": 1.5 };
+  const g = el("g", { class: "body" });
+  g.append(el("ellipse", { cx: 160, cy: 61, rx: 33, ry: 43, ...style }));
+  g.append(el("path", { ...style, d: `M143 99 L139 119 Q123 132 104 136 Q82 139 73 159 L61 215 L53 272 L40 344
+    L29 371 L28 394 L35 409 L42 408 L43 387 L49 395 L57 390 L57 368 L63 346 L80 287 L89 246 L99 214
+    L107 247 L110 284 L103 320 Q96 347 101 378 L106 435 L111 483 L104 523 L108 576 L111 613
+    L104 632 Q103 642 116 642 L140 642 L143 630 L135 610 L143 560 L148 510 L146 484 L153 435 L160 390
+    L167 435 L174 484 L172 510 L177 560 L185 610 L177 630 L180 642 L204 642 Q217 642 216 632 L209 613
+    L212 576 L216 523 L209 483 L214 435 L219 378 Q224 347 217 320 L210 284 L213 247 L221 214
+    L231 246 L240 287 L257 346 L263 368 L263 390 L271 395 L277 387 L278 408 L285 409 L292 394
+    L291 371 L280 344 L267 272 L259 215 L247 159 Q238 139 216 136 Q197 132 181 119 L177 99 Z` }));
+  return g;
+}
+
+function makeMuscle(m) {
+  const deep = m.svg.layer === "deep";
+  const g = el("g", {
+    id: m.id, class: "muscle",
+    "data-no": m.no, "data-name": m.muscle, "data-meridian": m.meridian_code,
+    "data-element": m.element, "data-view": m.svg.view, "data-layer": m.svg.layer,
+    stroke: "#3d3d3d", "stroke-width": 1, "stroke-linejoin": "round",
+    cursor: "pointer", tabindex: "0", role: "button", "aria-label": label(m),
+  });
+  if (deep) g.setAttribute("stroke-dasharray", "4 3");
+  const title = el("title");
+  title.textContent = `${label(m)} (${m.muscle_en}) · ${m.meridian_short}` + (deep ? " · 깊은 층" : "");
+  g.append(title, el("path", { d: m.svg.path }));
+  if (m.svg.bilateral) g.append(el("path", { d: m.svg.path, transform: "translate(320 0) scale(-1 1)" }));
+  g.addEventListener("click", () => selectMuscle(m.id));
+  g.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectMuscle(m.id); }
+  });
+  return g;
+}
+
+function makeFigure(view, offset) {
+  const fig = el("g", { id: view, transform: `translate(${offset} 0)` });
+  fig.append(svgText(160, 0, view === "front" ? "앞면" : "뒷면", 19), bodyOutline());
+  const sup = el("g", { class: "superficial-layer" });
+  const deep = el("g", { class: "deep-layer" });
+  const active = el("g", { class: "active-layer" });
+  muscles.filter(m => m.svg.view === view)
+    .forEach(m => (m.svg.layer === "deep" ? deep : sup).append(makeMuscle(m)));
+  fig.append(sup, deep, active, svgText(160, 665, "점선: 깊은 층의 간략 위치", 11));
+  return fig;
+}
+
+const svg = el("svg", { xmlns: NS, width: 760, height: 720, viewBox: "0 -25 760 720", role: "img",
+                        "aria-label": "43개 근육의 앞면과 뒷면 위치 도식" });
+const desc = el("desc");
+desc.textContent = "프로그램 UI용 간략 근육 위치도. 의료용 해부도가 아닙니다.";
+svg.append(desc, makeFigure("front", 30), makeFigure("back", 410));
+document.querySelector("#canvas").append(svg);
+
+// 목록(경락별 묶음), 드롭다운, 경락 필터, 표
+const picker = document.querySelector("#picker");
+const filter = document.querySelector("#meridianFilter");
+picker.append(new Option("43개 근육 중 선택", ""));
+filter.append(new Option("경락: 전체", ""));
+const listBox = document.querySelector("#list");
+let lastCode = null;
+muscles.forEach(m => {
+  if (m.meridian_code !== lastCode) {
+    lastCode = m.meridian_code;
+    const h = document.createElement("div");
+    h.className = "group";
+    h.textContent = `${m.meridian} (${m.meridian_code}) · ${elementText(m)} · ${m.peak_time_label}`;
+    listBox.append(h);
+    filter.append(new Option(`경락: ${m.meridian_short} (${m.meridian_code})`, m.meridian_code));
+  }
+  picker.append(new Option(label(m), m.id));
+  const b = document.createElement("button");
+  b.className = "item";
+  b.dataset.id = m.id;
+  b.textContent = label(m) + (m.svg.layer === "deep" ? " · 깊은 층" : "");
+  b.addEventListener("click", () => selectMuscle(m.id));
+  listBox.append(b);
+});
+
+const table = document.querySelector("#dataTable");
+const heads = ["번호", "경락", "코드", "쪽", "척추반사점", "통증두드림혈", "관련장부", "근육", "음/양", "오행", "왕성한 시간"];
+table.innerHTML = "<thead><tr>" + heads.map(h => `<th>${h}</th>`).join("") + "</tr></thead>";
+const tbody = document.createElement("tbody");
+muscles.forEach(m => {
+  const tr = document.createElement("tr");
+  tr.dataset.id = m.id;
+  const cells = [m.no, m.meridian, m.meridian_code, m.page, m.spinal_reflex.join(" "), tapping(m),
+                 m.organ, m.muscle, m.yin_yang, null, m.peak_time_label];
+  cells.forEach((c, i) => {
+    const td = document.createElement("td");
+    if (i === 9) {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.style.background = ELEMENT_COLORS[m.element];
+      chip.style.color = ["토", "금"].includes(m.element) ? "#243047" : "white";
+      chip.textContent = elementText(m);
+      td.append(chip);
+    } else td.textContent = c;
+    tr.append(td);
+  });
+  tr.addEventListener("click", () => selectMuscle(m.id));
+  tbody.append(tr);
+});
+table.append(tbody);
+
+function renderLegend() {
+  const box = document.querySelector("#legend");
+  const entries = document.querySelector("#colorMode").value === "element"
+    ? Object.entries(ELEMENT_COLORS).map(([k, c]) => [k, c])
+    : [["표면", LAYER_COLORS.superficial], ["깊은 층", LAYER_COLORS.deep]];
+  box.replaceChildren(...entries.map(([k, c]) => {
+    const s = document.createElement("span");
+    s.style.setProperty("--c", c);
+    s.textContent = k;
+    return s;
+  }));
+}
+
+function paint() {
+  const code = filter.value;
+  muscles.forEach(m => {
+    const node = svg.querySelector(`#${m.id}`);
+    const deep = m.svg.layer === "deep";
+    const isSel = selected && selected.id === m.id;
+    const dim = code && m.meridian_code !== code;
+    node.setAttribute("fill", isSel ? SELECTED : baseFill(m));
+    node.setAttribute("fill-opacity", isSel ? ".97" : dim ? ".08" : deep ? ".5" : ".9");
+    node.setAttribute("stroke-opacity", dim ? ".15" : "1");
+    node.setAttribute("stroke-width", isSel ? "2" : "1");
+  });
+  renderLegend();
+}
+
+function selectMuscle(id) {
+  selected = byId[id] || null;
+  // 모든 근육을 원래 레이어로 되돌린 뒤, 선택 근육만 맨 위 레이어로
+  muscles.forEach(m => {
+    svg.querySelector(`#${m.svg.view} .${m.svg.layer === "deep" ? "deep" : "superficial"}-layer`)
+       .append(svg.querySelector(`#${m.id}`));
+  });
+  if (selected) svg.querySelector(`#${selected.svg.view} .active-layer`).append(svg.querySelector(`#${selected.id}`));
+
+  document.querySelectorAll(".item, table.data tr").forEach(n => n.classList.toggle("active", n.dataset.id === id));
+  picker.value = selected ? selected.id : "";
+  document.querySelector("#saveSelected").disabled = !selected;
+  paint();
+
+  const info = document.querySelector("#info");
+  if (!selected) { info.textContent = "근육, 목록 또는 아래 표를 선택하세요."; return; }
+  const m = selected;
+  info.innerHTML = "";
+  const strong = document.createElement("strong");
+  strong.textContent = `${label(m)} · ${m.muscle_en}`;
+  const t = document.createElement("table");
+  [["경락", `${m.meridian} (${m.meridian_code})`], ["척추반사점", m.spinal_reflex.join(" ")],
+   ["통증두드림혈", tapping(m)], ["관련장부", m.organ],
+   ["음/양 · 오행", `${m.yin_yang} · ${elementText(m)}`], ["왕성한 시간", m.peak_time_label],
+   ["책 쪽수", `${m.page}쪽`],
+   ["도식", `${m.svg.view === "front" ? "앞면" : "뒷면"} · ${m.svg.layer === "deep" ? "깊은 층" : "표면"} · ID ${m.id}`]]
+    .forEach(([k, v]) => {
+      const tr = t.insertRow();
+      tr.insertCell().textContent = k;
+      tr.insertCell().textContent = v;
+    });
+  info.append(strong, t);
+}
+
+picker.addEventListener("change", e => selectMuscle(e.target.value));
+filter.addEventListener("change", paint);
+document.querySelector("#colorMode").addEventListener("change", paint);
+document.querySelector("#clear").onclick = () => selectMuscle("");
+
+function download(content, name, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function exportSVG(mode) {
+  let out;
+  if (mode === "all") {
+    out = svg.cloneNode(true);
+  } else {
+    const view = mode === "selected" ? selected?.svg.view : mode;
+    if (!view) return;
+    out = el("svg", { xmlns: NS, width: 320, height: 680, viewBox: "0 0 320 680" });
+    if (mode === "selected") {
+      const node = svg.querySelector(`#${selected.id}`).cloneNode(true);
+      node.setAttribute("fill", ELEMENT_COLORS[selected.element]);
+      node.setAttribute("fill-opacity", "1");
+      node.setAttribute("stroke-width", "1");
+      node.removeAttribute("stroke-dasharray");
+      const d = el("desc");
+      d.textContent = `${selected.muscle} — ${selected.meridian} — UI용 간략 위치도`;
+      out.append(d, node);
+    } else {
+      const fig = svg.querySelector(`#${view}`).cloneNode(true);
+      fig.removeAttribute("transform");
+      fig.querySelector("text")?.remove();
+      out.append(fig);
+    }
+  }
+  out.removeAttribute("role");
+  out.querySelectorAll("[tabindex]").forEach(n => {
+    ["tabindex", "cursor", "role"].forEach(a => n.removeAttribute(a));
+  });
+  const name = mode === "selected" ? `${selected.id}.svg` : `muscles43_${mode}.svg`;
+  download('<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(out),
+           name, "image/svg+xml;charset=utf-8");
+}
+document.querySelector("#saveAll").onclick = () => exportSVG("all");
+document.querySelector("#saveFront").onclick = () => exportSVG("front");
+document.querySelector("#saveBack").onclick = () => exportSVG("back");
+document.querySelector("#saveSelected").onclick = () => exportSVG("selected");
+
+paint();
+</script>
+</body>
+</html>
